@@ -1,6 +1,6 @@
 /* eslint-disable react-refresh/only-export-components */
 import './Videos.css'
-import WinBox from '../winbox/winbox.min.jsx'
+import { createTrackedWindow } from '../winbox/windowRegistry'
 import icons from '../../assets/images.js'
 import { videos } from '../../assets/my-videos.ts'
 import featured_vhs from '../../assets/Featured-VHS.gif'
@@ -27,9 +27,10 @@ const randomvid = () => {
 
 export function openVideoWinBox(video: typeof videos[0]) {
   const videoContainer = document.createElement('div')
-  new WinBox({
+  createTrackedWindow({
     title: `~/X/VIDEOS/${video.window_title}`,
     icon: icons.desktop_videos,
+    taskbarTitle: `${video.title}`,
     width: Math.min(500, window.innerWidth * 0.9) + "px",
     height: VideoPreviewSize(),
     x: 'center',
@@ -37,7 +38,7 @@ export function openVideoWinBox(video: typeof videos[0]) {
     background: '#000',
     mount: videoContainer,
     setBackground: (color: string) => console.log(`Background set to ${color}`),
-    onClose: () => {
+    onclose: () => {
       videoContainer.remove()
     }
   })
@@ -69,7 +70,7 @@ export function openVideoWinBox(video: typeof videos[0]) {
           })
         } else {
           const shareBox = document.createElement('div')
-          new WinBox({
+          createTrackedWindow({
             title: "~X/SHARE/",
             icon: icons.blog,
             background: "linear-gradient(180deg,rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 1) 55%, rgb(40, 40, 40) 100%)",
@@ -79,7 +80,7 @@ export function openVideoWinBox(video: typeof videos[0]) {
             y: "center", 
             mount: shareBox,
             setBackground: (color: string) => console.log(`Background set to ${color}`),
-            onClose: () => {
+            onclose: () => {
               console.log('Window closed')
               shareBox.remove()
             },
@@ -221,7 +222,7 @@ useEffect(() => () => {
 
   return (
     <>
-    <div className="videos-header" ref={headerRef} style={{ color: '#FDFDFD', fontSize: 24, margin: 0, overflowX: 'visible', overflowY: 'visible', display: 'flex', marginTop: -8, whiteSpace: 'nowrap', marginBottom: 16, maxHeight: 222}}
+    <div className="videos-header" ref={headerRef} style={{ color: '#FDFDFD', fontSize: 24, margin: 0, overflowX: 'hidden', overflowY: 'visible', display: 'flex', marginTop: -8, whiteSpace: 'nowrap', marginBottom: 16, maxHeight: 222}}
     >
       <span style={{paddingTop: 30, marginLeft: 24, fontSize: 16, position: 'absolute', wordSpacing: 8}}><span style={{color: 'yellow', fontFamily: 'Pixeloid Sans Bold', fontSize: 18}}>ECKS</span>  →   bunker</span>
       <div className="videos-header-left">

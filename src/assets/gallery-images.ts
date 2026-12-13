@@ -1,5 +1,14 @@
 export const images = [
   {
+    thumb: 'https://cdn.3cks.net/img/',
+    title: 'death threat',
+    alt: 'DEATH_THREAT',
+    year: '2026',
+    notes: 'peace to daniel johnston',
+    full: 'https://cdn.3cks.net/img/',
+    tags: ['art']
+  },
+  {
     thumb: 'https://cdn.3cks.net/img/2026-sticker-thumb.jpg',
     title: 'sticker',
     alt: 'STICKER',
@@ -31,7 +40,7 @@ export const images = [
     title: 'self portrait',
     alt: 'SELF_PORTRAIT',
     year: '2026',
-    notes: 'drew this off an acid tab with jimmy neutron printed on',
+    notes: 'drew this off an acid tab that had jimmy neutron printed on',
     full: 'https://cdn.3cks.net/img/2026-self-portrait.png',
     tags: ['art']
   },
@@ -389,7 +398,7 @@ export const images = [
   },
 
   {
-    thumb: 'https://cdn.3cks.net<<<--/img/2021-conway.jpg',
+    thumb: 'https://cdn.3cks.net/img/2021-conway.jpg',
     title: 'conway',
     alt: 'CONWAY',
     year: '2021',

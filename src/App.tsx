@@ -5,7 +5,7 @@ import Taskbar from './components/Taskbar'
 
 import '@react95/core/themes/tokyoDark.css'
 import { useState, useEffect, useRef} from 'react'
-import WinBox from './components/winbox/winbox.min.jsx'
+import { createTrackedWindow } from './components/winbox/windowRegistry'
 
 import images from './assets/images.js'
 import backgrounds from './assets/backgrounds.js'
@@ -239,9 +239,11 @@ useEffect(() => {
     if (showWelcome) {
       const WelcomeContainer = document.createElement('div')
       const WelcomeRoot = ReactDOM.createRoot(WelcomeContainer)
-      new WinBox({
+      createTrackedWindow({
               title: "~X/WHATS_NEW/",
               icon: images.info,
+              taskbarTitle: "BLOG",
+              taskbarIcon: images.blog,
               background: "linear-gradient(180deg,rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 1) 55%, rgb(40, 40, 40) 100%)",
               width: "375px",
               height: "400px",
@@ -314,9 +316,10 @@ useEffect(() => {
     const CreditsContainer = document.createElement('div')
     const CreditsRoot = ReactDOM.createRoot(CreditsContainer) 
     if (darkMode) {CreditsContainer.classList.add('dark-mode')}
-    const winbox =new WinBox({
+    const winbox = createTrackedWindow({
       title: "~X/CREDITS.TXT",
       icon: images.notepad,
+      taskbarTitle: "CREDITS.TXT",
       background: "linear-gradient(180deg,rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 1) 55%, rgb(40, 40, 40) 100%)",
       border: "0.3em",
       width: "255px",
@@ -344,9 +347,10 @@ useEffect(() => {
   const container = document.createElement("div")
   const DonateRoot = ReactDOM.createRoot(container)
   if (darkMode) container.classList.add("dark-mode")
-  const winbox = new WinBox({
+  const winbox = createTrackedWindow({
     title: "~X/DONATE/",
     icon: images.desktop_donate,
+    taskbarTitle: "DONATE",
     background: "linear-gradient(180deg,rgba(0,0,0,1) 0%, rgba(0,0,0,1) 55%, rgb(40,40,40) 100%)",
     border: "0.3em",
     width: Math.min(325, window.innerWidth * 0.8) + "px",
@@ -371,10 +375,11 @@ useEffect(() => {
     const aboutMeContainer = document.createElement('div')
     const aboutMeRoot = ReactDOM.createRoot(aboutMeContainer)
     if (darkMode) {aboutMeContainer.classList.add('dark-mode')}
-    const winbox = new WinBox({
+    const winbox = createTrackedWindow({
       title: "~X/SYSINFO/",
       className: "no-resize",
       icon: images.desktop_about,
+      taskbarTitle: "ABOUT",
       background: "linear-gradient(180deg,rgba(40, 40, 40, 1) 1%, rgba(66, 66, 66, 1) 4%, rgba(44, 44, 44, 1) 7%, rgba(66, 66, 66, 1) 10%, rgba(44, 44, 44, 1) 14%, rgba(0, 0, 0, 1) 100%)",
       border: "0.3em",
       width: Math.min(440, window.innerWidth * 0.8) + "px", 
@@ -403,9 +408,10 @@ useEffect(() => {
       const videosRoot = ReactDOM.createRoot(VideoContainer) 
       if (darkMode) {VideoContainer.classList.add('dark-mode')}
       if (crtEnabled) {VideoContainer.classList.add('crt')}
-      const winbox = new WinBox({
+      const winbox = createTrackedWindow({
         title: "~X/VIDEOS/",
         icon: images.desktop_videos,
+        taskbarTitle: "VIDEOS",
         background: "linear-gradient(180deg,rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 1) 55%, rgb(40, 40, 40) 100%)",
         border: "0.3em",
         width: Math.min(650, window.innerWidth * 0.8) + "px",
@@ -431,9 +437,10 @@ useEffect(() => {
       const ContactContainer = document.createElement('div')
       const contactRoot = ReactDOM.createRoot(ContactContainer) 
       if (darkMode) {ContactContainer.classList.add('dark-mode')}
-      const winbox = new WinBox({
+      const winbox = createTrackedWindow({
         title: "~X/HIT_MY_LINE/",
         icon: images.desktop_contact,
+        taskbarTitle: "CONTACT",
         background: "linear-gradient(180deg,rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 1) 55%, rgb(40, 40, 40) 100%)",
         border: "0.3em",
         width: Math.min(325, window.innerWidth * 0.8) + "px",
@@ -461,9 +468,10 @@ useEffect(() => {
     const GalleryContainer = document.createElement('div')
     const GalleryRoot = ReactDOM.createRoot(GalleryContainer)
     if (darkMode) {GalleryContainer.classList.add('dark-mode')}
-    const winbox = new WinBox({
+    const winbox = createTrackedWindow({
       title: "~X/GALLERY/",
       icon: images.desktop_gallery,
+      taskbarTitle: "GALLERY",
       background: "linear-gradient(180deg,rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 1) 55%, rgb(40, 40, 40) 100%)",
       border: "0.3em",
       width: Math.min(490, window.innerWidth * 0.8) + "px",
@@ -493,7 +501,7 @@ const openMusicWindow = () => {
     const MusicContainer = document.createElement('div')
     const MusicRoot = ReactDOM.createRoot(MusicContainer) 
     if (darkMode) {MusicContainer.classList.add('dark-mode')}
-    const winbox = new WinBox({
+    const winbox = createTrackedWindow({
       title: "~X/MUSIC/",
       icon: images.desktop_gallery,
       background: "linear-gradient(180deg,rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 1) 55%, rgb(40, 40, 40) 100%)",

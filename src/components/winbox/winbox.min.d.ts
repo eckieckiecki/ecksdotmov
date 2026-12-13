@@ -30,6 +30,7 @@ declare module './winbox.min.jsx' {
   modal?: boolean,
   hide?: boolean,
   mount?: HTMLElement,
+  root?: HTMLElement,
 
   index?: number,
   border?: string,
@@ -58,6 +59,10 @@ declare module './winbox.min.jsx' {
    */
   onClose?: (force: boolean) => boolean | undefined | void,
   onclose?: (force: boolean) => boolean | undefined | void,
+  onfocus?: () => void,
+  onblur?: () => void,
+  onminimize?: () => void,
+  onrestore?: () => void,
   onMove?: (x: number, y: number) => any,
   onResize?: (width: number, height: number) => any,
   onBlur?: () => any,
@@ -97,12 +102,14 @@ type WinBoxControlInfo = {
 }
 }
     export default class WinBox {
-      window: any;
+      id: string;
+      window: HTMLElement;
+      focused: boolean;
+      min: boolean;
       close(force?: boolean): void;
-      focus() {
-        throw new Error('Method not implemented.');
-      }
-      closed: any;
+      focus(): this;
+      minimize(): this;
+      restore(): this;
       constructor(options: WinBoxOptions);
       setBackground(color: string): void;
     }

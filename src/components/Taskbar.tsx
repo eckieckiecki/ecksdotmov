@@ -1,4 +1,4 @@
-import { useRef, useState, useEffect } from 'react'
+import { useRef, useState, useEffect, useSyncExternalStore } from 'react'
 import { createPortal } from 'react-dom'
 import { ThemeProvider } from 'styled-components'
 import './Taskbar.css'
@@ -7,6 +7,8 @@ import original from 'react95/dist/themes/vistaesqueMidnight'
 import logoIMG from '../assets/redfloppy.png'
 import powerIMG from '../assets/power.png'
 import images from '../assets/images.js'
+import { getWindowsSnapshot, subscribeToWindows } from './winbox/windowRegistry'
+import type WinBox from './winbox/winbox.min.jsx'
 
 interface TaskbarProps {
   isMobile: boolean
@@ -31,6 +33,7 @@ const Taskbar = ({
   showWelcome, setShowWelcome,
 }: TaskbarProps) => {
   const [open, TaskbarOpen] = useState(false)
+  const openWindows = useSyncExternalStore(subscribeToWindows, getWindowsSnapshot)
   const startBtnRef = useRef<HTMLButtonElement>(null)
   const menuRef = useRef<HTMLDivElement>(null)
   const [menuPos, setMenuPos] = useState({ bottom: 0, left: 0 })
@@ -53,6 +56,18 @@ useEffect(() => {
 
   const timeString = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })
   const dateString = now.toLocaleDateString([], { month: '2-digit', day: '2-digit', year: 'numeric' })
+
+  const handleWindowClick = (winbox: WinBox) => {
+    if (winbox.window.classList.contains('winbox-closing')) return
+    if (winbox.min) {
+      winbox.restore()
+      winbox.focus()
+    } else if (winbox.focused) {
+      winbox.minimize()
+    } else {
+      winbox.focus()
+    }
+  }
 
   const handleStartClick = () => {
     if (startBtnRef.current) {
@@ -96,7 +111,7 @@ useEffect(() => {
               padding: isMobile ? '0 2px' : undefined,
             }}
           >
-            <div style={{ position: 'relative', display: 'flex', width: '100%', alignItems: 'center', padding: isMobile ? '0px' : undefined }}>
+            <div className="taskbar-main">
               <Button
                 ref={startBtnRef}
                 onClick={handleStartClick}
@@ -116,6 +131,7 @@ useEffect(() => {
               </Button>
               <Handle size={isMobile ? '1.625rem' : '2.25rem'} style={{ marginRight: isMobile ? 4 : 6, marginLeft: isMobile ? 2 : 2 }} />
 
+              <div className="taskbar-shortcuts">
               {[
                 { src: images.youtube, alt: 'YouTube', tooltip: 'YOUTUBE', url: 'https://youtube.com/ecksposting' },
                 { src: images.instagram, alt: 'Instagram', tooltip: 'INSTAGRAM', url: 'https://instagram.com/ecksposting' },
@@ -132,9 +148,26 @@ useEffect(() => {
                   <div className="taskbar-tooltip" style={{ fontSize: isMobile ? '0.625rem' : undefined }}>{icon.tooltip}</div>
                 </div>
               ))}
-
               </div>
 
+              <div className="taskbar-windows" aria-label="Open windows">
+                {openWindows.map((item) => (
+                  <Button
+                    key={item.id}
+                    active={item.focused && !item.minimized}
+                    aria-pressed={item.focused && !item.minimized}
+                    title={item.title}
+                    className="taskbar-window-button"
+                    onMouseDown={(event) => event.stopPropagation()}
+                    onClick={() => handleWindowClick(item.winbox)}
+                  >
+                    {item.icon && <img src={item.icon} alt="" className="taskbar-window-icon" />}
+                    <span className="taskbar-window-title">{item.title}</span>
+                  </Button>
+                ))}
+              </div>
+              </div>
+            
             <div style={{ position: 'relative', display: 'inline-block' }} onClick={toggleDarkMode}>
               <img className="taskbar-corner-item" src={darkMode ? images.darkmode : images.lightmode} alt={darkMode ? "DARK MODE" : "LIGHT MODE"} style={{ height: isMobile ? 22 : 33, width: isMobile ? 22 : 33, marginRight: isMobile ? 4 : 4 }} />
               <div className="taskbar-tooltip" style={{ left: '50%', transform: 'translateX(-50%)', pointerEvents: 'none' }}>{darkMode ? "Theme: After Dark" : "Theme: Rise N' Grind"}</div>
@@ -165,6 +198,7 @@ useEffect(() => {
                 flexDirection: 'column',
                 justifyContent: 'center',
                 alignItems: 'center',
+                flexShrink: 0,
               }}
             >
               <div style={{ lineHeight: isMobile ? 1 : 0.6 }}>
@@ -184,7 +218,7 @@ useEffect(() => {
       position: 'fixed',
       bottom: `calc(${menuPos.bottom}px + 8px)`,
       left: `0px`,
-      zIndex: 9,
+      zIndex: 21,
       display: 'flex',
       alignItems: 'stretch',
       overflow: 'hidden',

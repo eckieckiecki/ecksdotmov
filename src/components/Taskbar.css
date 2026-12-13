@@ -8,6 +8,87 @@
   z-index: 22;
   position: relative;
 }
+
+.window-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.window-layer .winbox {
+  pointer-events: auto;
+}
+
+.window-layer .winbox.winbox-closing {
+  pointer-events: none;
+}
+
+.window-layer .winbox.min {
+  visibility: hidden;
+}
+
+.taskbar-main {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  align-items: center;
+}
+
+.taskbar-shortcuts {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+}
+
+.taskbar-windows {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  gap: 4px;
+  overflow-x: auto;
+  align-items: center;
+}
+
+.taskbar-window-button {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  max-width: 160px;
+  gap: 5px;
+}
+
+.taskbar-window-icon {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+}
+
+.taskbar-window-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: Pixeloid Sans; 
+  font-size: 14px;
+}
+
+@media (max-width: 600px) {
+  .taskbar-shortcuts {
+    max-width: 50%;
+    overflow-x: auto;
+  }
+  .taskbar-window-button {
+    max-width: 110px;
+    min-width: 0;
+    height: 28px;
+    padding: 2px 6px;
+  }
+}
+@media (width < 600px) {
+  .taskbar-windows {
+    display: none;
+  }
+}
 .taskbar-tab:hover {
   -webkit-transition: ease .187s;
   transition: ease .187s;

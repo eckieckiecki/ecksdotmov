@@ -54,7 +54,7 @@ const tabs = [
 </div>
 <div style={{width: '100%'}}>
     <div>E-mail - <span className="sysinfo-text" style={{minWidth: '7rem', width: '100%', maxWidth: '14.3rem', fontSize: '0.75rem'}}><a href="mailto:spam@3cks.net" target="_blank"> spam@3cks.net </a></span></div>
-    <div>Last Updated - <span className="sysinfo-text" style={{minWidth: '4.35rem',width: '90%', maxWidth: '11.65rem'}}> (November 09 2026) </span></div>
+    <div>Last Updated - <span className="sysinfo-text" style={{minWidth: '4.35rem',width: '90%', maxWidth: '11.65rem'}}> (December 12 2026) </span></div>
     </div>
 </div>
       </div>

@@ -1,5 +1,5 @@
 import './Gallery.css'
-import WinBox from '../winbox/winbox.min.jsx'
+import { createTrackedWindow } from '../winbox/windowRegistry'
 import icons from '../../assets/images.js'
 import { JSX, useEffect, useState, useRef} from 'react'
 import { images, TAGS } from '../../assets/gallery-images.ts'
@@ -86,7 +86,7 @@ const pointerPosition = useRef({ x: 0, y: 0 })
   imgContainer.innerHTML = ''
   imgContainer.appendChild(image)
   
-    new WinBox({
+    createTrackedWindow({
     title: `${img.alt} - GALLERY`,
     icon: icons.desktop_gallery,
     background: '#000',
@@ -96,7 +96,7 @@ const pointerPosition = useRef({ x: 0, y: 0 })
     y: "center",
     mount: imgContainer,
     setBackground: () => {},
-    onClose: () => imgContainer.remove(),
+    onclose: () => imgContainer.remove(),
     noResize: window.innerWidth < 600, 
     noMax: window.innerWidth < 600,
     noMin: window.innerWidth < 600,
